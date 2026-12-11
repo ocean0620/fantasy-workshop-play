@@ -66,16 +66,14 @@ jobs:
   apk-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    # 에뮬레이터 그래픽 방식별로 따로 돌린다 (소프트웨어 그래픽마다 Godot 셰이더가 되는지 다름, 33.8).
-    # 보고서: qa/latest/<dir>/report.md
+    # 에뮬레이터 그래픽 방식 (2026-12-11 비교, 33.8): swiftshader_indirect = Godot 셰이더가 안 됨(회색 화면,
+    # GL_MAX_FRAGMENT_UNIFORM_VECTORS 261) / angle_indirect·guest = 게임이 그려짐 / host = GPU 가 없어 에뮬레이터가 안 켜짐.
+    # → angle_indirect 사용. 다른 방식과 견주려면 아래 목록에 한 줄 더 넣으면 qa/latest/<dir>/ 에 따로 올라간다.
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { gpu: swiftshader_indirect, dir: apk }
-          - { gpu: guest, dir: apk-guest }
-          - { gpu: angle_indirect, dir: apk-angle }
-          - { gpu: host, dir: apk-host }
+          - { gpu: angle_indirect, dir: apk }
     steps:
       - uses: actions/checkout@v4
       - name: 에뮬레이터 가속(KVM) 켜기
