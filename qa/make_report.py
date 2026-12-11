@@ -46,8 +46,22 @@ def main() -> int:
     errors = [ln for ln in console.splitlines() if ln.startswith(('[error]', '[pageerror]')) or 'SCRIPT ERROR' in ln]
 
     verdict = '✅ 모두 통과' if not failed else f'❌ {len(failed)}개 실패'
+    apk = os.environ.get('QA_KIND') == 'apk'
+    title = '판타지공방 APK 자동 QA 보고서 (최신)' if apk else '판타지공방 웹 자동 QA 보고서 (최신)'
+    if apk:
+        how = ['- GitHub Actions 의 안드로이드 에뮬레이터(x86_64, 소프트웨어 그래픽)에 QA 전용 x86_64 APK 를 설치해 실행한 결과다. 휴대폰용 APK 와 같은 게임이고 CPU 종류만 다르다.',
+               '- APK 안 게임 상태(금화·단계)는 읽을 수 없어서 화면 사진(까만 화면인지·누르면 바뀌는지)과 logcat(치명 오류·게임 스크립트 오류)으로 판단한다.',
+               '- 에뮬레이터는 GPU 가 없어 느리다. 화면이 늦게 뜨거나 조작이 늦게 반영되는 것은 실제 휴대폰과 다를 수 있다.',
+               f'- 전체 logcat: {base}logcat.txt' + (f' · 화면 녹화: {base}qa.mp4' if os.path.exists(os.path.join(out, 'qa.mp4')) else ''),
+               '']
+    else:
+        how = ['- 각 점검은 실제 브라우저(Chromium)로 웹 게임을 열어 마우스·키보드로 조작한 뒤, 게임이 알려 주는 상태 줄(window.fwState)로 확인한 것이다.',
+               '- 실패 항목에는 그 순간의 화면 사진과 직전 조작 순서(재현 조건)를 붙였다. 좌표는 1280x720 화면 기준.',
+               '- 주소 뒤 `?save=ch2` 같은 것은 테스트 저장(그 챕터부터 시작), `&touch=1` 은 휴대폰 조작 화면, `&qa_bot=1` 은 던전을 자동으로 싸우는 점검용 모드다.',
+               f'- 같은 실행의 APK(안드로이드 에뮬레이터) 보고서: {base}apk/report.md',
+               '']
     md = [
-        '# 판타지공방 웹 자동 QA 보고서 (최신)',
+        '# ' + title,
         '',
         f'- 결과: **{verdict}** — {len(results)}개 중 {passed}개 통과',
         f"- 실행 시각(UTC): {data.get('at', '')} · 걸린 시간 {data.get('seconds', '?')}초",
@@ -56,11 +70,7 @@ def main() -> int:
         f"- 기계가 읽는 결과: {base}results.json · 브라우저 로그: {base}console.log · 화면 사진 폴더: {base}shots/",
         '',
         '## 읽는 법',
-        '- 각 점검은 실제 브라우저(Chromium)로 웹 게임을 열어 마우스·키보드로 조작한 뒤, 게임이 알려 주는 상태 줄(window.fwState)로 확인한 것이다.',
-        '- 실패 항목에는 그 순간의 화면 사진과 직전 조작 순서(재현 조건)를 붙였다. 좌표는 1280x720 화면 기준.',
-        '- 주소 뒤 `?save=ch2` 같은 것은 테스트 저장(그 챕터부터 시작), `&touch=1` 은 휴대폰 조작 화면, `&qa_bot=1` 은 던전을 자동으로 싸우는 점검용 모드다.',
-        '',
-    ]
+    ] + how
     if failed:
         md += ['## 실패한 점검', '', '| 묶음 | 점검 | 결과 | 주소 | 재현 조건(직전 조작) | 화면 |', '|---|---|---|---|---|---|']
         for r in failed:
@@ -89,17 +99,17 @@ def main() -> int:
         + (f"<a href='{e(r['shot_url'])}'><img src='{e(r['shot_url'])}'></a>" if r.get('shot_url') else '') + '</div>' for r in failed)
     gallery = ''.join(f"<a href='{e(base + 'shots/' + s)}'><figure><img src='{e(base + 'shots/' + s)}' loading='lazy'><figcaption>{e(s)}</figcaption></figure></a>" for s in shots)
     page = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>판타지공방 웹 자동 QA 보고서</title><style>
+<title>{e(title)}</title><style>
 body{{font-family:sans-serif;background:#1d1611;color:#f1e6d2;max-width:1100px;margin:auto;padding:16px}}
 a{{color:#ffb35c}} table{{border-collapse:collapse;width:100%}} td,th{{border:1px solid #5a4632;padding:4px 6px;font-size:14px;vertical-align:top}}
 tr.ng{{background:#4a1f1a}} .fail{{border:2px solid #c0503a;padding:8px;margin:8px 0}} .fail img{{max-width:100%}}
 figure{{display:inline-block;margin:4px;width:250px}} figure img{{width:250px}} figcaption{{font-size:12px}} .big{{font-size:22px}}
 </style></head><body>
-<h1>판타지공방 웹 자동 QA 보고서 (최신)</h1>
+<h1>{e(title)}</h1>
 <p class="big"><b>{e(verdict)}</b> — {len(results)}개 중 {passed}개 통과</p>
 <p>실행 시각(UTC) {e(data.get('at', ''))} · {data.get('seconds', '?')}초 · 게임 주소 <a href="{e(run['game'])}">{e(run['game'])}</a>
 {(' · <a href="' + e(run['run_url']) + '">Actions 실행 기록</a>') if run['run_url'] else ''}</p>
-<p><a href="report.md">report.md</a> · <a href="results.json">results.json</a> · <a href="console.log">console.log</a></p>
+<p><a href="report.md">report.md</a> · <a href="results.json">results.json</a> · <a href="console.log">console.log</a>{(' · <a href="logcat.txt">logcat.txt</a>' + (' · <a href="qa.mp4">화면 녹화</a>' if os.path.exists(os.path.join(out, 'qa.mp4')) else '')) if apk else ' · <a href="apk/report.html">APK 보고서</a>'}</p>
 {('<h2>실패한 점검</h2>' + fails) if failed else ''}
 <h2>전체 점검 목록</h2><table><tr><th></th><th>묶음</th><th>점검</th><th>결과</th><th>초</th></tr>{rows}</table>
 <h2>화면 사진</h2>{gallery}

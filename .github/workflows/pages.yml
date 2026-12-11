@@ -1,10 +1,11 @@
-# 공개 테스트 저장소용 (33장 1단계): main 에 웹 빌드가 올라오면
-#  1) 실제 브라우저(Chromium)로 웹 게임을 열어 자동 QA(qa/qa_run.js)를 돌리고
-#  2) 보고서(report.md·report.html·results.json·사진·로그)를 site/qa/latest/ 에 넣은 뒤
-#  3) GitHub Pages 에 배포한다 → https://<계정>.github.io/<저장소>/qa/latest/report.md (로그인 없이 읽힘)
-# QA 가 실패해도 배포는 하고(실패 보고서도 올라가야 하므로), 맨 끝에서 이 실행을 '실패'로 표시한다.
+# 공개 테스트 저장소용 (33장): main 에 올라올 때마다
+#  1) web-qa : 실제 브라우저(Chromium)로 웹 게임을 조작하는 자동 QA (qa/qa_run.js)
+#  2) apk-qa : 안드로이드 에뮬레이터(x86_64)에 QA 전용 APK 를 설치·실행하는 자동 QA (qa/apk_qa.py)
+#  3) deploy : 두 보고서를 site/qa/latest/ (웹), site/qa/latest/apk/ (APK) 에 넣어 GitHub Pages 에 배포
+#     → https://<계정>.github.io/<저장소>/qa/latest/report.md · …/qa/latest/apk/report.md (로그인 없이 읽힘)
+# QA 가 실패해도 배포는 한다(실패 보고서도 올라가야 하므로). 실패한 QA 칸은 빨간 X 로 남는다.
 # 손으로 다시 돌리기: Actions → 이 워크플로 → Run workflow.
-name: Web QA + deploy to Pages
+name: Web/APK QA + deploy to Pages
 on:
   push:
     branches: [main]
@@ -16,15 +17,12 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: true
+env:
+  SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
 jobs:
-  qa-and-deploy:
+  web-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 75
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    env:
-      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,25 +51,84 @@ jobs:
         run: |
           python3 qa/make_report.py qa_out "${SITE_URL}qa/latest/"
           cat qa_out/report.md >> "$GITHUB_STEP_SUMMARY"
-          rm -rf site/qa/latest && mkdir -p site/qa/latest && cp -r qa_out/. site/qa/latest/
-      - name: 결과 묶음 보관 (Actions 아티팩트)
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: web-qa
           path: qa_out
           retention-days: 14
+      - name: QA 실패가 있으면 이 칸을 실패로 표시
+        if: steps.qa.outcome != 'success'
+        run: |
+          echo "웹 자동 QA 실패 → ${SITE_URL}qa/latest/report.md"
+          exit 1
+
+  apk-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 에뮬레이터 가속(KVM) 켜기
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: 사진 비교 도구(Pillow)
+        run: python3 -m pip install --quiet pillow
+      - name: 자동 QA (에뮬레이터에 설치·실행)
+        id: qa
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 qa/apk_qa.py qa/apk/fantasy_forge_qa_x86_64.apk "$GITHUB_WORKSPACE/apk_out"
+      - name: 보고서 만들기
+        if: always()
+        env:
+          QA_KIND: apk
+          QA_GAME_URL: QA 전용 x86_64 APK (qa/apk/fantasy_forge_qa_x86_64.apk)
+        run: |
+          python3 qa/make_report.py apk_out "${SITE_URL}qa/latest/apk/"
+          cat apk_out/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk-qa
+          path: apk_out
+          retention-days: 14
+      - name: QA 실패가 있으면 이 칸을 실패로 표시
+        if: steps.qa.outcome != 'success'
+        run: |
+          echo "APK 자동 QA 실패 → ${SITE_URL}qa/latest/apk/report.md"
+          exit 1
+
+  deploy:
+    needs: [web-qa, apk-qa]
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: web-qa
+          path: site/qa/latest
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: apk-qa
+          path: site/qa/latest/apk
       - uses: actions/configure-pages@v5
-        if: always()
       - uses: actions/upload-pages-artifact@v3
-        if: always()
         with:
           path: site
       - id: deployment
-        if: always()
         uses: actions/deploy-pages@v4
-      - name: QA 실패가 있으면 이 실행을 실패로 표시
-        if: steps.qa.outcome != 'success'
-        run: |
-          echo "자동 QA 실패 → ${SITE_URL}qa/latest/report.md"
-          exit 1
