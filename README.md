@@ -4,6 +4,7 @@
 
 - 게임: https://ocean0620.github.io/fantasy-workshop-play/index.html
 - QA 안내(조작법·저장 데이터 주소·자동 점검 결과·스크린샷·마왕 결전 자동 플레이 영상): https://ocean0620.github.io/fantasy-workshop-play/qa.html
+- 최신 자동 QA 보고서(푸시마다 GitHub Actions 가 실제 브라우저로 게임을 조작해 점검): https://ocean0620.github.io/fantasy-workshop-play/qa/latest/report.md · https://ocean0620.github.io/fantasy-workshop-play/qa/latest/report.html · https://ocean0620.github.io/fantasy-workshop-play/qa/latest/results.json
 
 ## 테스트 저장 데이터
 | 이름 | 상태 | 주소 |

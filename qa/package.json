@@ -1,0 +1,9 @@
+{
+  "name": "fantasy-forge-web-qa",
+  "private": true,
+  "description": "웹 테스트 빌드를 실제 브라우저로 조작해 점검하는 자동 QA (GitHub Actions 전용)",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}
