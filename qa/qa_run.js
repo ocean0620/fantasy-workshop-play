@@ -45,7 +45,9 @@ const CLOSE = [1080, 96];
 
 async function main() {
   const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  // QA_TOUCH=1 : 마우스 대신 휴대폰처럼 손가락 터치(tap)로 누른다
+  const TOUCH = process.env.QA_TOUCH === '1';
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, hasTouch: TOUCH });
   page = await ctx.newPage();
   page.on('console', m => { const t = m.text(); if (!/GL Driver|GPU stall/.test(t)) consoleLog.push(`[${m.type()}] ${t}`); });
   page.on('pageerror', e => consoleLog.push('[pageerror] ' + e.message));
@@ -62,7 +64,7 @@ async function main() {
       const s = await state();
       if (!s || !s.story) break;
       if (n === 0 && tag) await shot(tag + '_story');
-      await page.mouse.click(1000, 593); await page.waitForTimeout(450); n++;
+      await press(1000, 593); await page.waitForTimeout(450); n++;
     }
     return n;
   }
@@ -85,7 +87,14 @@ async function main() {
     for (let i = 0; i < sec * 2; i++) { const s = await state(); if (s && fn(s)) return s; await page.waitForTimeout(500); }
     return await state();
   }
-  const click = async (xy, wait = 900) => { note(`누름 (${xy[0]}, ${xy[1]})`); await page.mouse.click(xy[0], xy[1]); await page.waitForTimeout(wait); };
+  const press = (x, y) => TOUCH ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+  // 손가락 누르고 있기: 터치 모드면 진짜 터치 신호(CDP), 아니면 마우스
+  const cdp = TOUCH ? await ctx.newCDPSession(page) : null;
+  const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+  const fingerDown = async (x, y) => TOUCH ? touch('touchStart', x, y) : (await page.mouse.move(x, y), page.mouse.down());
+  const fingerMove = async (x, y) => TOUCH ? touch('touchMove', x, y) : page.mouse.move(x, y, { steps: 5 });
+  const fingerUp = async () => TOUCH ? touch('touchEnd', 0, 0) : page.mouse.up();
+  const click = async (xy, wait = 900) => { note(`${TOUCH ? '터치' : '누름'} (${xy[0]}, ${xy[1]})`); await press(xy[0], xy[1]); await page.waitForTimeout(wait); };
   const hold = async (key, ms) => { note(`키 ${key} ${ms}ms`); await page.keyboard.down(key); await page.waitForTimeout(ms); await page.keyboard.up(key); };
 
   // ---- 0. 로딩 시간 ----
@@ -190,7 +199,8 @@ async function main() {
   check('[던전] 몬스터 처치 (수동 조작)', d.defeated > 0, `처치 ${d.defeated}`);
   check('[던전] 피격 (체력 변화)', d.hp < hp0 || d.hp < d.hp_max, `체력 ${hp0} → ${d.hp}/${d.hp_max}`);
   // 자동 전투로 끝까지 (전투 진행·재료 획득 확인)
-  await click([535, 701], 500);  // '자동 전투' 버튼 (v1.9t 자리 옮김)
+  // '자동 전투' 버튼 (v1.9t 자리 옮김). 터치 기기는 큰 전투 버튼 배치라 자리가 다르다
+  await click(TOUCH ? [775, 689] : [535, 701], 500);
   d = await waitFor(x => x.screen !== '던전' || x.finished !== '', 240);
   await shot('dungeon_result');
   check('[던전] 탐험 끝 (자동 전투)', d && (d.finished !== '' || d.screen !== '던전'), d && (d.finished || d.screen));
@@ -285,6 +295,10 @@ async function main() {
     if (last) seen.push(last);
     check('[튜토리얼] 12단계 끝까지', s && s.tut_step === '' && seen.includes('quests'), `지난 단계: ${seen.join(' → ')} / 지금 ${s ? (s.tut_step || "끝") : "?"}`);
     await shot('tutorial_end');
+    // 튜토리얼이 끝나면 바로 아르베 가이드 의뢰 + 모루 안내 (35장 v1.9v)
+    for (let i = 0; i < 6 && s && s.guide === ''; i++) { await page.waitForTimeout(1000); s = await state(); }
+    check('[튜토리얼] 끝나자마자 가이드 의뢰 + 모루 안내', s && s.guide === 'open', s && `가이드 단계 ${s.guide || '없음'}`);
+    await shot('guide_start');
   }
 
   // ---- 8. 휴대폰 흉내: ?touch=1 → 조이스틱 끌기·공격·회피 버튼 (마우스 = 손가락) ----
@@ -298,16 +312,16 @@ async function main() {
     check('[휴대폰] 터치 조작 켜짐 + 직접 공격', d && d.touch && d.manual, d && `touch ${d.touch} · 직접 ${d.manual}`);
     const x0 = d.x;
     note('조이스틱 끌기 (200,520)→(275,520)');
-    await page.mouse.move(200, 520); await page.mouse.down(); await page.mouse.move(275, 520, { steps: 5 });
+    await fingerDown(200, 520); for (const x of [215, 230, 245, 260, 275]) await fingerMove(x, 520);
     await page.waitForTimeout(1200);
     await shot('touch_stick');
-    await page.mouse.up();
+    await fingerUp();
     d = await state();
     check('[휴대폰] 조이스틱으로 오른쪽 이동', d && d.x > x0 + 40, d && `x ${x0} → ${d.x}`);
     note('공격 버튼 누르기 (1190,632)');
-    await page.mouse.move(1190, 632); await page.mouse.down(); await page.waitForTimeout(250);
+    await fingerDown(1190, 632); await page.waitForTimeout(250);
     await shot('touch_attack');
-    await page.mouse.up();
+    await fingerUp();
     d = await state();
     check('[휴대폰] 공격 버튼 → 칼 휘두름', d && d.combo > 0, d && `연속 베기 ${d.combo}`);
     await click([1025, 649], 300);   // 회피

@@ -31,14 +31,16 @@
 
 
 ## 안드로이드 시험판 APK
-- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_before_0.9s-test3.apk (70MB, 버전 0.9u-test5 (코드 5), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 튜토리얼 멈춤 2개 고침(제작 창이 열린 채 아래 '판매' 버튼이 안 눌리던 것, 조합 맛보기에서 0개 보조재를 고르면 진행이 막히던 것). 자동 QA가 찾아냄
+- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_before_0.9s-test3.apk (70MB, 버전 0.9v-test6 (코드 6), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 공방 이름표·창고 상자 터치, 목록을 버튼 위에서도 손가락으로 끌기, 창 다시 열면 맨 위, 버튼 반응 빨라짐, 튜토리얼 뒤 바로 아르베 가이드 의뢰, 던전 나가기 버튼, 새 공방 그림
+(0.9u-test5) 튜토리얼 멈춤 2개 고침(제작 창이 열린 채 아래 '판매' 버튼이 안 눌리던 것, 조합 맛보기에서 0개 보조재를 고르면 진행이 막히던 것). 자동 QA가 찾아냄
 (0.9t-test4) 던전 직접 공격 버튼(누르면 한 번·누르고 있으면 계속), 위 띠 '공격: 직접/자동' 바꾸기, 금빛 베기·큰 피해 숫자·재료 칸·새 모루
 비교용 이전 버전: fantasy_forge_before_0.9s-test3.apk (0.9s-test3, 자동 공격) — 같은 패키지라 설치하면 덮어씀)
   - SHA-256: `d9c14dc0097348c2e24da57176bf8954fdcba21ffd79f868413949521761fefc`
-- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9u-test5 (코드 5), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 튜토리얼 멈춤 2개 고침(제작 창이 열린 채 아래 '판매' 버튼이 안 눌리던 것, 조합 맛보기에서 0개 보조재를 고르면 진행이 막히던 것). 자동 QA가 찾아냄
+- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9v-test6 (코드 6), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 공방 이름표·창고 상자 터치, 목록을 버튼 위에서도 손가락으로 끌기, 창 다시 열면 맨 위, 버튼 반응 빨라짐, 튜토리얼 뒤 바로 아르베 가이드 의뢰, 던전 나가기 버튼, 새 공방 그림
+(0.9u-test5) 튜토리얼 멈춤 2개 고침(제작 창이 열린 채 아래 '판매' 버튼이 안 눌리던 것, 조합 맛보기에서 0개 보조재를 고르면 진행이 막히던 것). 자동 QA가 찾아냄
 (0.9t-test4) 던전 직접 공격 버튼(누르면 한 번·누르고 있으면 계속), 위 띠 '공격: 직접/자동' 바꾸기, 금빛 베기·큰 피해 숫자·재료 칸·새 모루
 비교용 이전 버전: fantasy_forge_before_0.9s-test3.apk (0.9s-test3, 자동 공격) — 같은 패키지라 설치하면 덮어씀)
-  - SHA-256: `ac9af1cad29bb536ed519042c9128e63765f42784d7304eaaa91b1b493248cf3`
+  - SHA-256: `96fc63d08da79a3cdb5fb0c8f76a89972c444fd680384421e9b93e7347db3fc2`
 - 시험용 디버그 서명(스토어 출시판 아님). 안드로이드 기기·에뮬레이터에 설치(adb install). 가로 화면, 터치 조작(왼쪽 끌기 = 이동, 오른쪽 버튼 = 회피·막기·회전베기).
 
 ## 라이선스
