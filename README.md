@@ -28,6 +28,12 @@
 - **화면 아래 '자동 전투'**: 깬 지역에서 자동으로 싸움 (x1/x2 배속)
 - **'닫기 ×' 버튼**: 열린 메뉴 창 닫기
 
+
+## 안드로이드 시험판 APK
+- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9r-test2 (코드 2), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11)
+  - SHA-256: `0cc9302cabbd5fab5d6e5d7113390ddd8035c1359ca9ce593222b99b6213a883`
+- 시험용 디버그 서명(스토어 출시판 아님). 안드로이드 기기·에뮬레이터에 설치(adb install). 가로 화면, 터치 조작(왼쪽 끌기 = 이동, 오른쪽 버튼 = 회피·막기·회전베기).
+
 ## 라이선스
 - 글꼴: Noto Sans KR (SIL Open Font License 1.1) — `site/licenses/OFL.txt`
 - 게임 그림·코드: 모든 권리 보유(테스트 목적 공개)

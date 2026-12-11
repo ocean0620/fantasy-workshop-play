@@ -1,0 +1,1 @@
+버전 0.9r-test2 (코드 2), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11
