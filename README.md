@@ -1,9 +1,9 @@
-# 판타지공방 — 웹 테스트 빌드 (QA용)
+# 판타지공방 (Fantasy Forge: Legends) — 웹 테스트 빌드 (QA용)
 
 개발 중인 게임의 **테스트용 웹 빌드와 QA 자료만** 담은 공개 저장소입니다. 게임 소스·기획서·원본 그림은 들어 있지 않습니다.
 
 - 게임: https://ocean0620.github.io/fantasy-workshop-play/index.html
-- QA 안내(조작법·저장 데이터 주소·자동 점검 결과·스크린샷): https://ocean0620.github.io/fantasy-workshop-play/qa.html
+- QA 안내(조작법·저장 데이터 주소·자동 점검 결과·스크린샷·마왕 결전 자동 플레이 영상): https://ocean0620.github.io/fantasy-workshop-play/qa.html
 
 ## 테스트 저장 데이터
 | 이름 | 상태 | 주소 |
