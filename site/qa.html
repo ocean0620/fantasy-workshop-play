@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>판타지공방 웹 테스트 — QA 안내</title>
+<style>body{font-family:sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#3a2614;background:#fbf4e6;line-height:1.55}
+h1{color:#8a4a12}h2{border-bottom:2px solid #e08a2e;padding-bottom:4px;margin-top:32px}table{border-collapse:collapse;width:100%;margin:8px 0}
+td,th{border:1px solid #d9c3a3;padding:5px 8px;text-align:left;vertical-align:top}th{background:#f1dfc2}tr.bad{background:#ffd9d2}tr.ok td:first-child{color:#2a7a2a}
+.go{display:inline-block;background:#e08a2e;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold;margin:4px 6px 4px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}figure{margin:0}img{width:100%;border:1px solid #c9a97f;border-radius:4px}figcaption{font-size:12px}code{background:#efe3cc;padding:1px 4px;border-radius:3px}</style></head><body>
+<h1>판타지공방 — 웹 테스트 버전 QA 안내</h1>
+<p>개발 중인 게임의 <b>테스트용 웹 빌드</b>입니다(정식 출시판 아님). PC 브라우저(Chrome·Edge 권장, 가로 1280x720 이상)에서 실행됩니다. 처음 불러오기에 약 45MB를 받습니다.</p>
+<p><a class="go" href="https://ocean0620.github.io/fantasy-workshop-play/index.html">게임 시작 (보통 저장)</a><a class="go" href="https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch3">3챕터 테스트 저장으로 시작</a></p>
+
+<h2>1. 접속 주소</h2>
+<ul><li>게임: <a href="https://ocean0620.github.io/fantasy-workshop-play/index.html">https://ocean0620.github.io/fantasy-workshop-play/index.html</a></li><li>이 안내: <a href="https://ocean0620.github.io/fantasy-workshop-play/qa.html">https://ocean0620.github.io/fantasy-workshop-play/qa.html</a></li></ul>
+
+<h2>2. 테스트 저장 데이터 6종 (주소로 바로 시작)</h2>
+<table><tr><th>이름</th><th>상태</th><th>주소</th></tr><tr><td><code>start</code></td><td>시작 직후 (튜토리얼 전)</td><td><a href='https://ocean0620.github.io/fantasy-workshop-play/index.html?save=start'>https://ocean0620.github.io/fantasy-workshop-play/index.html?save=start</a></td></tr><tr><td><code>ch2</code></td><td>2챕터 시작</td><td><a href='https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch2'>https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch2</a></td></tr><tr><td><code>ch3</code></td><td>3챕터 시작</td><td><a href='https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch3'>https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch3</a></td></tr><tr><td><code>ch4</code></td><td>4챕터 시작</td><td><a href='https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch4'>https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch4</a></td></tr><tr><td><code>ch5</code></td><td>5챕터 시작</td><td><a href='https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch5'>https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch5</a></td></tr><tr><td><code>ch5_king</code></td><td>마왕 직전 (전설의 검 장착)</td><td><a href='https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch5_king'>https://ocean0620.github.io/fantasy-workshop-play/index.html?save=ch5_king</a></td></tr></table>
+<ul><li><code>?save=이름</code>: 열 때마다 그 저장의 <b>처음 상태</b>로 시작합니다(같은 조건으로 반복 점검).</li>
+<li><code>?save=이름&amp;continue=1</code>: 그 테스트 저장에서 <b>이어 하기</b>(자동 저장된 진행을 불러옴).</li>
+<li>테스트 저장마다 저장 칸이 따로라서 서로, 그리고 보통 저장(<code>?save</code> 없음)과 섞이지 않습니다.</li>
+<li>화면 왼쪽 아래 <b>[QA] 상태 줄</b>: 지금 화면·챕터·금화·열린 메뉴, 던전에서는 체력·방·처치 수·얻은 재료, 마지막 저장 시각을 글자로 보여 줍니다. 페이지의 <code>window.fwState</code> 에도 같은 값이 있습니다. 숨기려면 주소에 <code>&amp;qa=0</code>.</li></ul>
+
+<h2>3. 조작법</h2>
+<table><tr><td><b>마우스 왼쪽 클릭</b></td><td>시설·메뉴·버튼·가방 칸 선택 (공방 그림의 가구를 누르면 그 메뉴가 열림)</td></tr><tr><td><b>W A S D / 방향키</b></td><td>던전에서 캐릭터 이동</td></tr><tr><td><b>Space</b></td><td>회피 (짧게 굴러 피함)</td></tr><tr><td><b>Q</b></td><td>회전베기 (주변 적 모두 공격, 재사용 대기 있음)</td></tr><tr><td><b>Shift (누르고 있기)</b></td><td>막기 (방패)</td></tr><tr><td><b>공격·채집</b></td><td>가까이 가면 자동</td></tr><tr><td><b>Enter / Space</b></td><td>던전 결과 화면에서 공방으로 돌아가기</td></tr><tr><td><b>화면 아래 &#x27;자동 전투&#x27;</b></td><td>깬 지역에서 자동으로 싸움 (x1/x2 배속)</td></tr><tr><td><b>&#x27;닫기 ×&#x27; 버튼</b></td><td>열린 메뉴 창 닫기</td></tr></table>
+<p><b>키보드가 안 먹으면</b> 게임 화면을 한 번 클릭해 포커스를 준 뒤 다시 누르세요.</p>
+
+<h2>4. QA 점검 순서 (예시)</h2>
+<ol><li><code>?save=ch3</code> 로 열기 → 공방 그림에서 가구(던전 입구·도감 책장·게시판·연구 책상·작업대·진열대·창고·편지함)를 눌러 메뉴 이동, '닫기 ×'로 닫기</li>
+<li>창고(오른쪽 선반) → 가방: 장비·재료 아이콘 칸, 칸을 눌러 오른쪽 상세(속성·효과·장착/분해) 확인</li>
+<li>아래 메뉴 '제작'·'판매' 화면 확인</li>
+<li>'던전' → 입장 → WASD/방향키 이동, Space 회피, Q 회전베기, 몬스터 공격·피격·처치, 재료 획득 (상태 줄 숫자 변화)</li>
+<li>결과 화면에서 Enter → 공방, 가방에서 재료가 늘었는지 확인 → 새로 고침(<code>&amp;continue=1</code>)해 저장 유지 확인</li>
+<li><code>?save=ch5_king</code> → 전설의 검(가방), 마왕의 옥좌 던전</li></ol>
+
+<h2>5. 자동 브라우저 점검 결과</h2>
+<p>점검 시각 - · 주소 - · <b>0 / 0 통과</b>
+(<a href="qa/qa_results.json">qa_results.json</a> · <a href="qa/console.log">브라우저 콘솔 기록</a>)</p>
+<table><tr><th>결과</th><th>항목</th><th>내용</th></tr></table>
+
+<h2>6. 그 밖의 기록</h2>
+<ul><li><a href="qa/bot_log.txt">엔딩 봇 진행 기록</a> — 새 게임부터 엔딩까지 봇이 하루씩 진행한 기록(챕터 진입일·막힌 곳)</li>
+<li><a href="qa/test_results.txt">자동 테스트 결과</a> — 게임 규칙 자동 점검 전체 결과</li></ul>
+
+<h2>7. 자동 스크린샷</h2>
+<div class="gal"></div>
+</body></html>

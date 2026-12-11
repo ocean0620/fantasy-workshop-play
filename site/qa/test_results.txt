@@ -1,0 +1,371 @@
+Godot Engine v4.7.stable.official.5b4e0cb0f - https://godotengine.org
+
+== test_smoke.gd
+  [통과] test_runner_works
+== test_data_loader.gd
+  [통과] test_real_data_loads_without_errors
+  [통과] test_broken_json_reports_line
+  [통과] test_bad_material_values_are_reported
+  [통과] test_missing_balance_key_and_start_material
+  [통과] test_bad_npc_is_reported
+== test_save.gd
+  [통과] test_new_game_uses_balance_values
+  [통과] test_no_file_means_new_game
+  [통과] test_write_then_read_gives_same_state
+  [통과] test_backup_keeps_previous_save
+  [통과] test_broken_main_restores_from_backup
+  [통과] test_both_broken_are_set_aside
+  [통과] test_newer_version_is_not_loaded
+  [통과] test_bad_values_are_rejected
+== test_materials_data.gd
+  [통과] test_prototype_has_19_materials
+  [통과] test_each_prototype_effect_has_a_material
+  [통과] test_materials_match_design_doc
+== test_material_storage.gd
+  [통과] test_stack_size_comes_from_balance
+  [통과] test_add_to_empty
+  [통과] test_add_up_to_exactly_99
+  [통과] test_overflow_is_discarded
+  [통과] test_full_stack_takes_nothing
+  [통과] test_other_materials_are_separate
+  [통과] test_zero_or_negative_add_does_nothing
+  [통과] test_remove
+  [통과] test_remove_more_than_owned_changes_nothing
+== test_craft_stats.gd
+  [통과] test_single_main_is_material_stats
+  [통과] test_design_doc_example
+  [통과] test_aux_adds_forty_percent
+  [통과] test_aux_negative_weight
+  [통과] test_all_three_slots
+  [통과] test_aux_ok_main_can_be_aux
+  [통과] test_mastery_bonus
+  [통과] test_stats_capped_at_100
+  [통과] test_invalid_recipes
+  [통과] test_special_slot_opens_after_golem
+== test_crafting.gd
+  [통과] test_material_cost_per_slot
+  [통과] test_craft_starts_and_finishes_on_time
+  [통과] test_one_slot_blocks_second_craft
+  [통과] test_time_depends_on_rarity
+  [통과] test_offline_progress
+  [통과] test_format_seconds
+  [통과] test_preview_matches_crafted_stats
+  [통과] test_not_enough_materials_changes_nothing
+  [통과] test_locked_form_and_level
+  [통과] test_full_warehouse_blocks_crafting
+  [통과] test_old_save_gets_new_fields
+  [통과] test_mastery_from_craft_counts
+  [통과] test_mastery_raises_stats_up_to_10_percent
+== test_craft_effects.gd
+  [통과] test_no_tags_no_effects
+  [통과] test_strong_tag_alone_is_strong
+  [통과] test_aux_tag_weight
+  [통과] test_weak_tag_below_threshold_disappears
+  [통과] test_same_effect_scores_add_up
+  [통과] test_sub_effect_material
+  [통과] test_prototype_effects_only
+  [통과] test_max_three_effects
+  [통과] test_tie_prefers_sub_effect
+  [통과] test_crafted_item_keeps_effects
+  [통과] test_invalid_recipe
+  [통과] test_fire_frost_cancel
+== test_craft_value.gd
+  [통과] test_grade_boundaries
+  [통과] test_first_iron_sword
+  [통과] test_design_example_sword_and_shield
+  [통과] test_effect_bonus_is_capped
+  [통과] test_chapter_multiplier
+  [통과] test_price_at_least_one_gold
+  [통과] test_crafted_item_keeps_rarity_and_price
+== test_sales.gd
+  [통과] test_affinity_level_and_budget
+  [통과] test_preference_matches
+  [통과] test_customer_picks_most_wanted_item
+  [통과] test_customer_prefers_affordable_item
+  [통과] test_offer_and_hidden_max
+  [통과] test_offer_capped_by_budget
+  [통과] test_random_offer_stays_in_range
+  [통과] test_accept_sells_item
+  [통과] test_counter_success
+  [통과] test_counter_too_high_twice_leaves
+  [통과] test_refused_then_accept_original
+  [통과] test_counter_is_at_least_one_gold_more
+  [통과] test_visit_is_kept_and_not_rerolled
+  [통과] test_no_items_no_customer
+  [통과] test_missing_item_clears_visit
+  [통과] test_old_save_gets_sales_fields
+== test_dungeon.gd
+  [통과] test_player_stats_from_gear
+  [통과] test_goblin_kill_time_in_design_range
+  [통과] test_ore_rock_drop_rates
+  [통과] test_goblin_tooth_half_the_time
+  [통과] test_room_contents_within_ranges
+  [통과] test_pick_rooms_rules
+  [통과] test_chest_drops
+  [통과] test_stamina_spend_and_recover
+  [통과] test_stamina_not_enough
+  [통과] test_stamina_offline_keeps_partial_progress
+  [통과] test_equip_rules
+  [통과] test_equipped_items_cannot_be_sold
+  [통과] test_old_save_gets_dungeon_fields
+[Data] 데이터 불러오기 완료: 재료 75종, 형태 4종, 효과 11종
+  [통과] test_bot_clears_dungeon_with_good_gear
+  [통과] test_falling_keeps_materials
+  [통과] test_rest_room_heals_half
+  [통과] test_treasure_chest_opens_after_guards
+  [통과] test_stone_bug_charge_hits_and_can_be_avoided
+  [통과] test_skilled_bot_beats_novice_bot
+  [통과] test_difficulty_targets_with_first_sword
+  [통과] test_room_damage_scale
+  [통과] test_fire_burns_three_ticks_and_refreshes
+  [통과] test_poison_ticks_with_weakness
+  [통과] test_lightning_chains_every_third_hit
+  [통과] test_defense_reduces_hits_after_being_hit
+  [통과] test_pierce_against_stone_bug
+  [통과] test_block_reduction_from_shield
+  [통과] test_block_and_parry
+  [통과] test_blocking_stops_attacks_and_engaged_slows
+  [통과] test_spin_slash_hits_all_nearby
+  [통과] test_spin_slash_lightning_adds_damage
+  [통과] test_blocking_stops_stone_bug_charge
+  [통과] test_boss_offered_at_last_exit
+  [통과] test_golem_core_takes_more_damage
+  [통과] test_golem_patterns_hit_still_player
+  [통과] test_boss_needs_better_gear
+  [통과] test_first_kill_rewards
+  [통과] test_difficulty_rules
+  [통과] test_difficulty_scales_monsters_and_unlocks
+  [통과] test_elite_monster
+  [통과] test_event_roll_rate
+  [통과] test_event_veins
+  [통과] test_event_merchant_and_forge
+  [통과] test_event_sealed_chest_and_ruins
+  [통과] test_forest_area_config
+  [통과] test_forest_bot_escapes_without_boss
+  [통과] test_forest_elite_boar_spawns_extra
+  [통과] test_mushroom_poisons_player
+  [통과] test_save_area_choice
+  [통과] test_forest_adventure_place_needs_chapter_two
+  [통과] test_vine_spirit_is_optional_obstacle
+  [통과] test_owl_shoots_feather
+  [통과] test_puddle_and_fog_traits
+  [통과] test_traits_only_in_forest_rooms
+  [통과] test_queen_patterns
+  [통과] test_forest_boss_unlocks_forest_difficulty_only
+  [통과] test_queen_first_kill_drops_spore
+  [통과] test_ruins_area_config
+  [통과] test_ruins_bot_escapes_with_forest_epic
+  [통과] test_ruins_adventure_place_needs_chapter_three
+  [통과] test_rune_trap
+  [통과] test_guardian_patterns
+  [통과] test_guardian_needs_ruins_gear
+== test_growth.gd
+  [통과] test_level_table
+  [통과] test_max_level_10
+  [통과] test_shield_unlocks_by_arbe_request_at_level_2
+  [통과] test_old_save_above_level_2_gets_shield
+  [통과] test_old_save_gets_daily_field
+  [통과] test_same_recipe_exp_drops_after_3
+  [통과] test_sale_exp_daily_cap
+  [통과] test_exp_values_from_data
+  [통과] test_finished_craft_gives_exp_through_save
+== test_loop.gd
+  [통과] test_loop_connects_every_day
+== test_combat_effects.gd
+  [통과] test_values_by_tier
+  [통과] test_no_stacking_highest_tier_wins
+  [통과] test_magic_amp_boosts_others_not_itself
+  [통과] test_monster_defense_and_pierce
+  [통과] test_player_guard
+  [통과] test_poison_and_resist
+  [통과] test_frost_crit_regen
+  [통과] test_holy_extra_damage
+== test_facilities.gd
+  [통과] test_new_game_has_no_facilities
+  [통과] test_upgrade_costs_and_max
+  [통과] test_not_enough_gold
+  [통과] test_workbench_shortens_craft_time
+  [통과] test_display_adds_shelf_slots
+  [통과] test_storage_stack_size
+  [통과] test_dev_gold_grant_in_data
+  [통과] test_workshop_rank_up
+== test_research.gd
+  [통과] test_research_takes_gold_and_time
+  [통과] test_smelting_and_grinding
+  [통과] test_alloy_needs_research_and_smelter
+  [통과] test_research_bonuses
+  [통과] test_old_save_gets_research_box
+  [통과] test_merchant_sells_with_daily_stock
+  [통과] test_chapter_two_doubles_budget_and_reward
+== test_quests.gd
+  [통과] test_board_fills_three_then_every_10_minutes
+  [통과] test_quest_conditions_follow_level_and_npc
+  [통과] test_deliver_cheapest_matching_not_equipped
+  [통과] test_special_quest_unlocks_and_rewards
+  [통과] test_quest_numbers_survive_save
+  [통과] test_special_chain_by_affinity
+  [통과] test_multi_conditions_and_material_quest
+== test_auction.gd
+  [통과] test_needs_auction_house_and_slots
+  [통과] test_results_and_fee
+  [통과] test_bid_rises_to_final
+== test_shelf.gd
+  [통과] test_place_limits_and_prices
+  [통과] test_sells_over_time_by_price
+  [통과] test_offline_sales_and_buyers
+== test_news_fame.gd
+  [통과] test_adventure_takes_1_to_3_hours
+  [통과] test_better_gear_succeeds_more
+  [통과] test_fame_levels_and_price
+  [통과] test_weapon_record_and_quote
+  [통과] test_npc_reuses_current_gear
+  [통과] test_npc_growth_stages
+  [통과] test_fame_shop
+== test_story.gd
+  [통과] test_slate_after_three_forest_runs
+  [통과] test_brana_after_queen_opens_contest
+  [통과] test_story_contest_lose_then_win
+  [통과] test_weekly_contest_once_per_week_and_harder
+  [통과] test_condition_text_and_old_save
+== test_codex.gd
+  [통과] test_material_seen
+  [통과] test_register_and_naming
+  [통과] test_showcase_rules
+== test_catalyst.gd
+  [통과] test_cap_rules
+  [통과] test_rarity_cap_keeps_score
+  [통과] test_craft_needs_and_uses_catalyst
+  [통과] test_rare_merchant_gates_and_stock
+  [통과] test_rare_merchant_price_by_chapter
+== test_upkeep.gd
+  [통과] test_wear_break_repair
+  [통과] test_adjust_stat
+  [통과] test_cap_stays
+  [통과] test_swap_effect
+  [통과] test_rune_carve
+== test_shop.gd
+  [통과] test_shop_data_loaded
+  [통과] test_gem_pack_first_double
+  [통과] test_pack_weekly_and_catalyst_cap
+  [통과] test_gem_catalyst_blocks_pack
+  [통과] test_starter_once_and_no_ads
+  [통과] test_stamina_gems_and_ads
+  [통과] test_instant_craft
+== test_eggs.gd
+  [통과] test_discover_once_and_rate
+  [통과] test_day_rules
+  [통과] test_combos_and_joke_sword
+  [통과] test_save_actions
+  [통과] test_old_man_and_hood
+  [통과] test_dungeon_eggs
+  [통과] test_workshop_clicks
+== test_disassemble.gd
+  [통과] test_preview
+  [통과] test_run_and_locks
+  [통과] test_average_is_half
+  [통과] test_storage_overflow
+== test_knight.gd
+  [통과] test_knight_scene_starts_chapter3
+  [통과] test_trial_delivery
+  [통과] test_fits_effects
+  [통과] test_formal_opens_after_record3
+  [통과] test_arbe_trial_final_and_weekly
+== test_tutorial.gd
+  [통과] test_tutorial_full_run
+  [통과] test_tutorial_only_in_craft_step
+  [통과] test_old_save_skips_tutorial
+  [통과] test_tutorial_restart_and_quest
+  [통과] test_tutorial_dungeon_area
+  [통과] test_tutorial_dungeon_bot_escapes
+== test_alliance.gd
+  [통과] test_alliance_scene_starts_chapter4
+  [통과] test_elf_exchange_opens_trade_and_swamp
+  [통과] test_swamp_area_config
+  [통과] test_lifesteal_from_chapter4
+  [통과] test_mud_corrode_drain_lifesteal_in_scene
+  [통과] test_swamp_bot_escapes_with_ruins_epic
+  [통과] test_dwarf_dark_elf_fairy_exchange
+  [통과] test_race_tech_processing
+  [통과] test_record4_temper
+  [통과] test_lord_patterns
+  [통과] test_lord_needs_swamp_gear
+  [통과] test_union_order_needs_race_tech
+  [통과] test_workshop_level4_and_teaser
+== test_clear.gd
+  [통과] test_clear_gold_and_box
+  [통과] test_no_hit_special_and_gems
+  [통과] test_old_save_fills_clears
+  [통과] test_scene_no_hit_and_hurt
+  [통과] test_auto_battle_mode
+== test_gear.gd
+  [통과] test_slots_accept_only_their_form
+  [통과] test_shield_equip_and_unequip_changes_defense
+  [통과] test_defense_reduces_incoming_damage
+  [통과] test_shield_attack_effects_do_not_boost_attack
+  [통과] test_dungeon_scene_uses_shield_for_defense
+  [통과] test_dungeon_panel_equips_shield
+  [통과] test_gear_text_by_form
+  [통과] test_npc_equips_shield_in_shield_slot
+== test_economy.gd
+  [통과] test_training_cost_grows
+  [통과] test_training_train_and_limits
+  [통과] test_training_apply_dungeon_only
+  [통과] test_expedition_check
+  [통과] test_expedition_start
+  [통과] test_expedition_loot
+  [통과] test_npc_gear_snapshot
+  [통과] test_sponsor_loot_reaches_storage
+  [통과] test_save_train_item
+  [통과] test_fame_shop_late_materials
+== test_core_fun.gd
+  [통과] test_resonance_data_valid
+  [통과] test_resonance_changes_result
+  [통과] test_resonance_needs_workshop
+  [통과] test_material_sources
+  [통과] test_workshop_unlocks
+  [통과] test_milestones
+  [통과] test_effect_quests
+  [통과] test_loop_dungeon_craft_quest
+  [통과] test_save_craft_discovers
+== test_chapter5.gd
+  [통과] test_teaser_starts_chapter5_then_castle
+  [통과] test_old_save_with_teaser_moves_to_chapter5
+  [통과] test_castle_area_config
+  [통과] test_castle_heart_boosts_existing_effects
+  [통과] test_flame_floor_and_darkness
+  [통과] test_castle_bot_balance
+  [통과] test_reunion_opens_seal_forge
+  [통과] test_seal_forge_ritual
+  [통과] test_seal_forge_keeps_existing_holy
+  [통과] test_sera_rinel_chapter5_quests
+  [통과] test_throne_and_ending
+  [통과] test_weekly_legend_order_after_ending
+  [통과] test_demon_king_with_arbe_and_seal
+  [통과] test_king_phase_and_floor
+== test_test_saves.gd
+[Save] 테스트 저장 불러옴: start
+[Save] 테스트 저장 불러옴: ch2
+[Save] 테스트 저장 불러옴: ch3
+[Save] 테스트 저장 불러옴: ch4
+[Save] 테스트 저장 불러옴: ch5
+[Save] 테스트 저장 불러옴: ch5_king
+  [통과] test_all_presets_load
+[Save] 테스트 저장 불러옴: start
+[Save] 테스트 저장 불러옴: ch2
+[Save] 테스트 저장 불러옴: ch3
+[Save] 테스트 저장 불러옴: ch4
+[Save] 테스트 저장 불러옴: ch5
+[Save] 테스트 저장 불러옴: ch5_king
+  [통과] test_presets_match_names
+[Save] 테스트 저장 불러옴: ch5_king
+  [통과] test_times_moved_to_now
+== test_web.gd
+  [통과] test_font_covers_all_game_text
+  [통과] test_font_is_default
+  [통과] test_web_export_preset
+  [통과] test_test_saves_use_separate_slots
+  [통과] test_workshop_art_spots_inside_view
+
+결과: 314개 중 314개 통과, 0개 실패
+[Data] 데이터 불러오기 완료: 재료 75종, 형태 4종, 효과 11종
+[Save] 불러오기 완료
