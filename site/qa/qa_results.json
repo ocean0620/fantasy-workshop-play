@@ -1,14 +1,14 @@
 {
   "base": "http://localhost:8765/index.html",
-  "at": "2026-12-11T14:32:41.864Z",
+  "at": "2026-12-11T15:47:00.861Z",
   "pass": 61,
   "total": 61,
-  "seconds": 471,
+  "seconds": 478,
   "results": [
     {
       "name": "[로딩] 첫 화면까지 걸린 시간 (60초 안)",
       "ok": true,
-      "detail": "5.8초",
+      "detail": "6.3초",
       "section": "로딩",
       "url": "index.html?save=ch2",
       "t": 6
@@ -19,15 +19,15 @@
       "detail": "intro",
       "section": "튜토리얼",
       "url": "index.html?save=start&qa_bot=1",
-      "t": 11
+      "t": 12
     },
     {
       "name": "[튜토리얼] 12단계 끝까지",
       "ok": true,
-      "detail": "지난 단계: intro → dungeon → craft → sell → adventure → news → mix → equip → dungeon2 → shelf → quests / 지금 끝",
+      "detail": "지난 단계: intro → dungeon → craft → craft_wait → sell → adventure → news → mix → equip → dungeon2 → shelf → quests / 지금 끝",
       "section": "튜토리얼",
       "url": "index.html?save=start&qa_bot=1",
-      "t": 230
+      "t": 239
     },
     {
       "name": "[튜토리얼] 끝나자마자 가이드 의뢰 + 모루 안내",
@@ -35,7 +35,7 @@
       "detail": "가이드 단계 open",
       "section": "튜토리얼",
       "url": "index.html?save=start&qa_bot=1",
-      "t": 230
+      "t": 239
     },
     {
       "name": "[휴대폰] 던전 입장",
@@ -43,7 +43,7 @@
       "detail": "던전",
       "section": "휴대폰 조작",
       "url": "index.html?save=ch2&touch=1",
-      "t": 240
+      "t": 250
     },
     {
       "name": "[휴대폰] 터치 조작 켜짐 + 직접 공격",
@@ -51,15 +51,15 @@
       "detail": "touch true · 직접 true",
       "section": "휴대폰 조작",
       "url": "index.html?save=ch2&touch=1",
-      "t": 240
+      "t": 250
     },
     {
       "name": "[휴대폰] 조이스틱으로 오른쪽 이동",
       "ok": true,
-      "detail": "x 110 → 404",
+      "detail": "x 110 → 474",
       "section": "휴대폰 조작",
       "url": "index.html?save=ch2&touch=1",
-      "t": 243
+      "t": 253
     },
     {
       "name": "[휴대폰] 공격 버튼 → 칼 휘두름",
@@ -67,7 +67,7 @@
       "detail": "연속 베기 2",
       "section": "휴대폰 조작",
       "url": "index.html?save=ch2&touch=1",
-      "t": 245
+      "t": 255
     },
     {
       "name": "[휴대폰] 회피 후에도 던전 정상",
@@ -75,7 +75,7 @@
       "detail": "던전",
       "section": "휴대폰 조작",
       "url": "index.html?save=ch2&touch=1",
-      "t": 246
+      "t": 256
     },
     {
       "name": "[start] 주소로 바로 시작",
@@ -83,7 +83,7 @@
       "detail": "공방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=start",
-      "t": 251
+      "t": 261
     },
     {
       "name": "[start] 1챕터 상태",
@@ -91,7 +91,7 @@
       "detail": "1",
       "section": "저장 데이터·공방",
       "url": "index.html?save=start",
-      "t": 251
+      "t": 261
     },
     {
       "name": "[start] 자기 저장 칸 사용",
@@ -99,7 +99,7 @@
       "detail": "user://saves_test_start",
       "section": "저장 데이터·공방",
       "url": "index.html?save=start",
-      "t": 251
+      "t": 261
     },
     {
       "name": "[ch2] 주소로 바로 시작",
@@ -107,7 +107,7 @@
       "detail": "공방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch2",
-      "t": 259
+      "t": 269
     },
     {
       "name": "[ch2] 2챕터 상태",
@@ -115,7 +115,7 @@
       "detail": "2",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch2",
-      "t": 259
+      "t": 269
     },
     {
       "name": "[ch2] 자기 저장 칸 사용",
@@ -123,7 +123,7 @@
       "detail": "user://saves_test_ch2",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch2",
-      "t": 259
+      "t": 269
     },
     {
       "name": "[ch2] 창고 누르면 가방",
@@ -131,7 +131,7 @@
       "detail": "제작>가방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch2",
-      "t": 261
+      "t": 271
     },
     {
       "name": "[ch3] 주소로 바로 시작",
@@ -139,7 +139,7 @@
       "detail": "공방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch3",
-      "t": 268
+      "t": 277
     },
     {
       "name": "[ch3] 3챕터 상태",
@@ -147,7 +147,7 @@
       "detail": "3",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch3",
-      "t": 268
+      "t": 277
     },
     {
       "name": "[ch3] 자기 저장 칸 사용",
@@ -155,7 +155,7 @@
       "detail": "user://saves_test_ch3",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch3",
-      "t": 268
+      "t": 277
     },
     {
       "name": "[ch3] 창고 누르면 가방",
@@ -163,7 +163,7 @@
       "detail": "제작>가방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch3",
-      "t": 270
+      "t": 279
     },
     {
       "name": "[ch4] 주소로 바로 시작",
@@ -171,7 +171,7 @@
       "detail": "공방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch4",
-      "t": 277
+      "t": 286
     },
     {
       "name": "[ch4] 4챕터 상태",
@@ -179,7 +179,7 @@
       "detail": "4",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch4",
-      "t": 277
+      "t": 286
     },
     {
       "name": "[ch4] 자기 저장 칸 사용",
@@ -187,7 +187,7 @@
       "detail": "user://saves_test_ch4",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch4",
-      "t": 277
+      "t": 286
     },
     {
       "name": "[ch4] 창고 누르면 가방",
@@ -195,7 +195,7 @@
       "detail": "제작>가방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch4",
-      "t": 279
+      "t": 288
     },
     {
       "name": "[ch5] 이야기 장면 5줄 넘김",
@@ -203,7 +203,7 @@
       "detail": "이야기 — 마왕성의 문",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5",
-      "t": 290
+      "t": 298
     },
     {
       "name": "[ch5] 주소로 바로 시작",
@@ -211,7 +211,7 @@
       "detail": "공방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5",
-      "t": 290
+      "t": 298
     },
     {
       "name": "[ch5] 5챕터 상태",
@@ -219,7 +219,7 @@
       "detail": "5",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5",
-      "t": 290
+      "t": 298
     },
     {
       "name": "[ch5] 자기 저장 칸 사용",
@@ -227,7 +227,7 @@
       "detail": "user://saves_test_ch5",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5",
-      "t": 290
+      "t": 298
     },
     {
       "name": "[ch5] 창고 누르면 가방",
@@ -235,7 +235,7 @@
       "detail": "제작>가방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5",
-      "t": 292
+      "t": 300
     },
     {
       "name": "[ch5_king] 주소로 바로 시작",
@@ -243,7 +243,7 @@
       "detail": "공방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5_king",
-      "t": 299
+      "t": 307
     },
     {
       "name": "[ch5_king] 5챕터 상태",
@@ -251,7 +251,7 @@
       "detail": "5",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5_king",
-      "t": 299
+      "t": 307
     },
     {
       "name": "[ch5_king] 자기 저장 칸 사용",
@@ -259,7 +259,7 @@
       "detail": "user://saves_test_ch5_king",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5_king",
-      "t": 299
+      "t": 307
     },
     {
       "name": "[ch5_king] 창고 누르면 가방",
@@ -267,7 +267,7 @@
       "detail": "제작>가방",
       "section": "저장 데이터·공방",
       "url": "index.html?save=ch5_king",
-      "t": 301
+      "t": 308
     },
     {
       "name": "[ch3] 시설 'bench' → 제작 > 제작",
@@ -275,7 +275,7 @@
       "detail": "제작>제작",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 309
+      "t": 316
     },
     {
       "name": "[ch3] 닫기 버튼",
@@ -283,7 +283,7 @@
       "detail": "",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 311
+      "t": 318
     },
     {
       "name": "[ch3] 시설 'board' → 판매 > 의뢰",
@@ -291,7 +291,7 @@
       "detail": "판매>의뢰",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 312
+      "t": 319
     },
     {
       "name": "[ch3] 닫기 버튼",
@@ -299,44 +299,12 @@
       "detail": "",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 314
+      "t": 321
     },
     {
       "name": "[ch3] 시설 'books' → 도감",
       "ok": true,
       "detail": "도감>재료 도감",
-      "section": "3챕터 공방",
-      "url": "index.html?save=ch3",
-      "t": 315
-    },
-    {
-      "name": "[ch3] 닫기 버튼",
-      "ok": true,
-      "detail": "",
-      "section": "3챕터 공방",
-      "url": "index.html?save=ch3",
-      "t": 317
-    },
-    {
-      "name": "[ch3] 시설 'door' → 던전",
-      "ok": true,
-      "detail": "던전>던전 준비",
-      "section": "3챕터 공방",
-      "url": "index.html?save=ch3",
-      "t": 318
-    },
-    {
-      "name": "[ch3] 닫기 버튼",
-      "ok": true,
-      "detail": "",
-      "section": "3챕터 공방",
-      "url": "index.html?save=ch3",
-      "t": 320
-    },
-    {
-      "name": "[ch3] 시설 'desk' → 연구",
-      "ok": true,
-      "detail": "연구>연구",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
       "t": 322
@@ -347,12 +315,12 @@
       "detail": "",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 323
+      "t": 324
     },
     {
-      "name": "[ch3] 시설 'shelf' → 판매 > 진열대",
+      "name": "[ch3] 시설 'door' → 던전",
       "ok": true,
-      "detail": "판매>진열대",
+      "detail": "던전>던전 준비",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
       "t": 325
@@ -363,7 +331,39 @@
       "detail": "",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 326
+      "t": 327
+    },
+    {
+      "name": "[ch3] 시설 'desk' → 연구",
+      "ok": true,
+      "detail": "연구>연구",
+      "section": "3챕터 공방",
+      "url": "index.html?save=ch3",
+      "t": 328
+    },
+    {
+      "name": "[ch3] 닫기 버튼",
+      "ok": true,
+      "detail": "",
+      "section": "3챕터 공방",
+      "url": "index.html?save=ch3",
+      "t": 330
+    },
+    {
+      "name": "[ch3] 시설 'shelf' → 판매 > 진열대",
+      "ok": true,
+      "detail": "판매>진열대",
+      "section": "3챕터 공방",
+      "url": "index.html?save=ch3",
+      "t": 331
+    },
+    {
+      "name": "[ch3] 닫기 버튼",
+      "ok": true,
+      "detail": "",
+      "section": "3챕터 공방",
+      "url": "index.html?save=ch3",
+      "t": 333
     },
     {
       "name": "[ch3] 아래 메뉴 '제작'",
@@ -371,7 +371,7 @@
       "detail": "제작",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 333
+      "t": 340
     },
     {
       "name": "[ch3] 아래 메뉴 '판매'",
@@ -379,7 +379,7 @@
       "detail": "판매",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 336
+      "t": 343
     },
     {
       "name": "[ch3] 아래 메뉴 '연구'",
@@ -387,7 +387,7 @@
       "detail": "연구",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 339
+      "t": 345
     },
     {
       "name": "[ch3] 아래 메뉴 '도감'",
@@ -395,7 +395,7 @@
       "detail": "도감",
       "section": "3챕터 공방",
       "url": "index.html?save=ch3",
-      "t": 342
+      "t": 348
     },
     {
       "name": "[던전] 입장 버튼 → 던전 화면",
@@ -403,7 +403,7 @@
       "detail": "던전",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 349
+      "t": 355
     },
     {
       "name": "[던전] 몬스터 처치 (수동 조작)",
@@ -411,15 +411,15 @@
       "detail": "처치 2",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 368
+      "t": 380
     },
     {
       "name": "[던전] 피격 (체력 변화)",
       "ok": true,
-      "detail": "체력 214 → 151/214",
+      "detail": "체력 214 → 162/214",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 368
+      "t": 380
     },
     {
       "name": "[던전] 탐험 끝 (자동 전투)",
@@ -427,15 +427,15 @@
       "detail": "escape",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 442
+      "t": 448
     },
     {
       "name": "[던전] 재료 획득",
       "ok": true,
-      "detail": "얻은 재료 13",
+      "detail": "얻은 재료 12",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 442
+      "t": 448
     },
     {
       "name": "[던전] Enter → 공방으로 돌아옴",
@@ -443,15 +443,15 @@
       "detail": "공방",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 443
+      "t": 450
     },
     {
       "name": "[저장] 재료가 늘어 저장됨",
       "ok": true,
-      "detail": "재료 237 → 250 · 자동 저장됨 14:32:13",
+      "detail": "재료 237 → 249 · 자동 저장됨 15:46:31",
       "section": "던전 (키보드)",
       "url": "index.html?save=ch3",
-      "t": 443
+      "t": 450
     },
     {
       "name": "[저장] 다른 테스트 저장은 영향 없음",
@@ -459,15 +459,15 @@
       "detail": "2",
       "section": "저장",
       "url": "index.html?save=ch2",
-      "t": 450
+      "t": 457
     },
     {
       "name": "[저장] 새로 고침 후 이어 하기(continue=1)",
       "ok": true,
-      "detail": "재료 250 (기대 250)",
+      "detail": "재료 249 (기대 249)",
       "section": "저장",
       "url": "index.html?save=ch3&continue=1",
-      "t": 455
+      "t": 462
     },
     {
       "name": "[저장] ?save=ch3 은 처음 상태로 다시",
@@ -475,7 +475,7 @@
       "detail": "재료 237 (기대 237)",
       "section": "저장",
       "url": "index.html?save=ch3",
-      "t": 460
+      "t": 467
     },
     {
       "name": "[화면] 캔버스 크기",
@@ -483,7 +483,7 @@
       "detail": "1280x720",
       "section": "화면·오류",
       "url": "index.html?save=ch5_king",
-      "t": 471
+      "t": 478
     },
     {
       "name": "[오류] 브라우저 오류 없음",
@@ -491,7 +491,7 @@
       "detail": "",
       "section": "화면·오류",
       "url": "index.html?save=ch5_king",
-      "t": 471
+      "t": 478
     }
   ]
 }
