@@ -70,6 +70,19 @@ def bright_share(im: Image.Image) -> float:
     return sum(1 for v in g.getdata() if v > 40) / (160 * 90)
 
 
+def game_area(im: Image.Image) -> Image.Image:
+    """검은 띠를 뺀 게임 화면 부분 (1280x720 비율, 가운데)."""
+    w, h = im.size
+    sc = min(w / GAME_W, h / GAME_H)
+    x0, y0 = int((w - GAME_W * sc) / 2), int((h - GAME_H * sc) / 2)
+    return im.crop((x0, y0, x0 + int(GAME_W * sc), y0 + int(GAME_H * sc)))
+
+
+def drawn(im: Image.Image) -> float:
+    """게임 화면 부분의 밝기 흩어짐(표준편차). 한 가지 색으로 칠해진 화면(엔진이 아무것도 못 그림)은 거의 0."""
+    return ImageStat.Stat(game_area(im).convert('L').resize((320, 180))).stddev[0]
+
+
 def diff(a: Image.Image, b: Image.Image) -> float:
     d = ImageChops.difference(a.resize((320, 180)), b.resize((320, 180))).convert('L')
     return ImageStat.Stat(d).mean[0]
@@ -121,16 +134,20 @@ def main() -> int:
     time.sleep(3)
     check('[APK] 실행 3초 뒤 앱이 살아 있음 (시작하자마자 꺼지지 않음)', alive(), adb('shell', 'pidof', PKG).strip() or '프로세스 없음')
     # 첫 화면: 3분 안에 까맣지 않은 화면이 나오는지 (에뮬레이터는 소프트웨어 그래픽이라 느림)
-    first, share = None, 0.0
+    # '그려짐' = 까맣지 않고(밝은 점 8% 이상) 한 가지 색이 아님(흩어짐 12 이상). 회색 한 장(Godot 빈 바탕)은 실패
+    first, share, spread, last = None, 0.0, 0.0, None
     for _ in range(36):
         time.sleep(5)
         fn = shot('boot')
-        share = bright_share(img(fn))
-        if share > 0.08 and alive():
+        share, spread = bright_share(img(fn)), drawn(img(fn))
+        if share > 0.08 and spread > 12 and alive():
             first = fn
             break
-        os.remove(os.path.join(OUT, 'shots', fn))
-    check('[APK] 첫 화면이 까맣지 않음', first is not None, f'밝은 점 {share:.0%} · {round(time.time() - t0)}초')
+        if last:
+            os.remove(os.path.join(OUT, 'shots', last))
+        last = fn
+    check('[APK] 첫 화면에 게임이 그려짐 (까맣거나 한 색이 아님)', first is not None,
+          f'밝은 점 {share:.0%} · 흩어짐 {spread:.1f} · {round(time.time() - t0)}초', None if first else last)
     check('[APK] 실행 후 앱이 살아 있음', alive(), adb('shell', 'pidof', PKG).strip() or '프로세스 없음')
     if first is None:
         return finish(rec)
@@ -166,11 +183,22 @@ def finish(rec=None) -> int:
     fatal = [ln for ln in lines if 'FATAL EXCEPTION' in ln or 'Fatal signal' in ln or f'ANR in {PKG}' in ln]
     godot = [ln for ln in lines if '/godot' in ln.lower() or 'godot(' in ln.lower()]
     script_err = [ln for ln in godot if 'SCRIPT ERROR' in ln or 'USER ERROR' in ln]
+    engine_err = [ln for ln in lines if ' E/godot' in ln and 'ERROR:' in ln and ln not in script_err]
     check('[APK] 치명 오류 없음 (FATAL EXCEPTION·Fatal signal·ANR)', not fatal, ' / '.join(fatal[:3]) or '없음')
     check('[APK] 게임 스크립트 오류 없음 (logcat godot)', not script_err, ' / '.join(script_err[:3]) or f'godot 로그 {len(godot)}줄')
+    # 엔진(그래픽 셰이더 등) 오류: 그림이 안 그려지는 원인. 오류 다음 줄(이유)까지 보여 줌
+    reasons = []
+    for i, ln in enumerate(lines):
+        if ln in engine_err and i + 1 < len(lines) and 'godot' in lines[i + 1] and 'at:' not in lines[i + 1]:
+            reasons.append(lines[i + 1].split('):', 1)[-1].strip())
+    check('[APK] Godot 엔진 오류 없음 (그래픽 셰이더 등)', not engine_err,
+          f'{len(engine_err)}줄 — ' + ' / '.join(sorted(set(r for r in reasons if r))[:3]) if engine_err else '없음')
     # make_report.py 가 읽는 브라우저 기록 자리에 godot 로그를 넣고, 오류 줄은 [error] 로 표시
     with open(os.path.join(OUT, 'console.log'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(('[error] ' + ln) if ln in script_err or ln in fatal else ln for ln in godot + fatal))
+        f.write('\n'.join(('[error] ' + ln) if ln in script_err or ln in fatal or ln in engine_err else ln for ln in godot + fatal))
+    gl = [ln for ln in godot if 'OpenGL API' in ln]
+    if gl:
+        print('그래픽:', gl[0].split('):', 1)[-1].strip())
     passed = sum(1 for r in results if r['ok'])
     with open(os.path.join(OUT, 'qa_results.json'), 'w', encoding='utf-8') as f:
         json.dump({'base': f'APK {os.path.basename(APK)}', 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'pass': passed,
