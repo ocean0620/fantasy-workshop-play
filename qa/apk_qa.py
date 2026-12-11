@@ -102,6 +102,12 @@ def main() -> int:
     check('[APK] 설치', 'Success' in out, f"안드로이드 {info['ro.build.version.release']} · {info['ro.product.cpu.abi']} · {out.strip().splitlines()[-1] if out.strip() else ''}")
     if 'Success' not in out:
         return finish()
+    # 에뮬레이터는 세로로 켜진다. 가로 고정 게임을 열면 시작 0.3초 안에 화면이 돌며 창을 다시 만들고,
+    # Godot 4.7 은 그때 엔진을 다시 못 띄워 꺼진다(첫 자동 QA에서 발견, logcat 'Condition !_start_success').
+    # 휴대폰을 가로로 들고 여는 것처럼, 미리 가로로 돌려 둔 뒤 연다.
+    adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '0')
+    adb('shell', 'settings', 'put', 'system', 'user_rotation', '1')
+    time.sleep(3)
     adb('logcat', '-c')
     # 화면 녹화(되면 좋고, 안 되면 넘어감): 최대 3분
     rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--time-limit', '180', '/sdcard/qa.mp4'],
@@ -112,6 +118,8 @@ def main() -> int:
     bad = [ln for ln in out.splitlines() if 'Error' in ln or 'Exception' in ln or 'Denial' in ln]
     check('[APK] 실행 명령', not bad and 'Status: ok' in out, f"{comp} · " + (' / '.join(bad[:2]) or 'Status: ok'))
 
+    time.sleep(3)
+    check('[APK] 실행 3초 뒤 앱이 살아 있음 (시작하자마자 꺼지지 않음)', alive(), adb('shell', 'pidof', PKG).strip() or '프로세스 없음')
     # 첫 화면: 3분 안에 까맣지 않은 화면이 나오는지 (에뮬레이터는 소프트웨어 그래픽이라 느림)
     first, share = None, 0.0
     for _ in range(36):
