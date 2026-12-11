@@ -17,7 +17,9 @@ import time
 from PIL import Image, ImageChops, ImageStat
 
 PKG = 'com.fantasyforge.legends'
-ACT = 'com.godot.game.GodotApp'
+# 실행 화면: Godot 4.7 은 GodotApp 을 밖에서 못 열게(exported=false) 하고 GodotAppLauncher(별칭)로 연다.
+# 그래서 이름을 박지 않고 기기에게 '이 앱의 첫 화면'을 물어서 연다 (아래 launcher()).
+ACT_FALLBACK = 'com.godot.game.GodotAppLauncher'
 GAME_W, GAME_H = 1280, 720          # 게임 화면 기준 크기 (stretch keep → 가운데 맞춤)
 NEXT = (878, 341)                   # 튜토리얼 첫 말풍선 '다음' 버튼 (웹 QA 와 같은 자리)
 
@@ -82,6 +84,12 @@ def tap_game(x, y, im: Image.Image, what=''):
     adb('shell', 'input', 'tap', str(dx), str(dy))
 
 
+def launcher() -> str:
+    out = adb('shell', 'cmd', 'package', 'resolve-activity', '--brief', '-c', 'android.intent.category.LAUNCHER', PKG).strip().splitlines()
+    comp = out[-1].strip() if out else ''
+    return comp if comp.startswith(PKG + '/') else f'{PKG}/{ACT_FALLBACK}'
+
+
 def alive() -> bool:
     return adb('shell', 'pidof', PKG).strip() != ''
 
@@ -98,9 +106,11 @@ def main() -> int:
     # 화면 녹화(되면 좋고, 안 되면 넘어감): 최대 3분
     rec = subprocess.Popen(['adb', 'shell', 'screenrecord', '--time-limit', '180', '/sdcard/qa.mp4'],
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    steps.append(f'am start -n {PKG}/{ACT}')
-    out = adb('shell', 'am', 'start', '-W', '-n', f'{PKG}/{ACT}', timeout=180)
-    check('[APK] 실행 명령', 'Error' not in out, out.strip().splitlines()[-1] if out.strip() else '')
+    comp = launcher()
+    steps.append(f'am start -n {comp}')
+    out = adb('shell', 'am', 'start', '-W', '-n', comp, timeout=180)
+    bad = [ln for ln in out.splitlines() if 'Error' in ln or 'Exception' in ln or 'Denial' in ln]
+    check('[APK] 실행 명령', not bad and 'Status: ok' in out, f"{comp} · " + (' / '.join(bad[:2]) or 'Status: ok'))
 
     # 첫 화면: 3분 안에 까맣지 않은 화면이 나오는지 (에뮬레이터는 소프트웨어 그래픽이라 느림)
     first, share = None, 0.0
