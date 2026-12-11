@@ -30,8 +30,12 @@
 
 
 ## 안드로이드 시험판 APK
-- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9s-test3 (코드 3), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 튜토리얼 12단계·퀘스트 창·새 분위기·자동 전투 수정)
+- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_before_0.9s-test3.apk (70MB, 버전 0.9t-test4 (코드 4), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 던전 직접 공격 버튼(누르면 한 번·누르고 있으면 계속), 위 띠 '공격: 직접/자동' 바꾸기, 금빛 베기·큰 피해 숫자·재료 칸·새 모루
+비교용 이전 버전: fantasy_forge_before_0.9s-test3.apk (0.9s-test3, 자동 공격) — 같은 패키지라 설치하면 덮어씀)
   - SHA-256: `d9c14dc0097348c2e24da57176bf8954fdcba21ffd79f868413949521761fefc`
+- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9t-test4 (코드 4), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 던전 직접 공격 버튼(누르면 한 번·누르고 있으면 계속), 위 띠 '공격: 직접/자동' 바꾸기, 금빛 베기·큰 피해 숫자·재료 칸·새 모루
+비교용 이전 버전: fantasy_forge_before_0.9s-test3.apk (0.9s-test3, 자동 공격) — 같은 패키지라 설치하면 덮어씀)
+  - SHA-256: `dee2c8b7393537f6c38404a92610c7b40991421852bff0c7b4cde20b55e541d4`
 - 시험용 디버그 서명(스토어 출시판 아님). 안드로이드 기기·에뮬레이터에 설치(adb install). 가로 화면, 터치 조작(왼쪽 끌기 = 이동, 오른쪽 버튼 = 회피·막기·회전베기).
 
 ## 라이선스
