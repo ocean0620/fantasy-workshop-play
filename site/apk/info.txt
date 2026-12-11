@@ -1,1 +1,1 @@
-버전 0.9r-test2 (코드 2), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11
+버전 0.9s-test3 (코드 3), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 튜토리얼 12단계·퀘스트 창·새 분위기·자동 전투 수정

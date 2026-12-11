@@ -30,8 +30,8 @@
 
 
 ## 안드로이드 시험판 APK
-- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9r-test2 (코드 2), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11)
-  - SHA-256: `0cc9302cabbd5fab5d6e5d7113390ddd8035c1359ca9ce593222b99b6213a883`
+- https://ocean0620.github.io/fantasy-workshop-play/apk/fantasy_forge_test.apk (70MB, 버전 0.9s-test3 (코드 3), 패키지 com.fantasyforge.legends, arm64·armv7, 2026-12-11 — 튜토리얼 12단계·퀘스트 창·새 분위기·자동 전투 수정)
+  - SHA-256: `d9c14dc0097348c2e24da57176bf8954fdcba21ffd79f868413949521761fefc`
 - 시험용 디버그 서명(스토어 출시판 아님). 안드로이드 기기·에뮬레이터에 설치(adb install). 가로 화면, 터치 조작(왼쪽 끌기 = 이동, 오른쪽 버튼 = 회피·막기·회전베기).
 
 ## 라이선스
